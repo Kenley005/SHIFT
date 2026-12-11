@@ -1479,6 +1479,8 @@
     display:flex;
     align-items:center;
     justify-content:center;
+    padding:32px 0;
+    box-sizing:border-box;
     opacity:0;
     pointer-events:none;
     transition:opacity .35s ease;
@@ -1490,7 +1492,7 @@
   .pf-project{
     display:none;
     width:min(850px,90vw);
-    max-height:90vh;
+    max-height:calc(100vh - 70px - 64px);
     overflow-y:auto;
     border:1px solid var(--border-hover);
     border-radius:14px;
@@ -1500,6 +1502,7 @@
     scrollbar-color:var(--accent-1) var(--bg-secondary);
   }
   .pf-project.active{display:block}
+  section.pf-project{padding:0}
   .pf-project-head{
     position:relative;
     display:flex;
@@ -1595,7 +1598,7 @@
   .pf-close {
     position:fixed;
     top:70px;
-    right:28px;
+    right:max(16px, calc(50% - 490px));
     width:44px;
     height:44px;
     border-radius:50%;
@@ -1610,11 +1613,30 @@
     color:#E8F0FF;
     opacity: 1;
   }
-  .pf-close:hover {
+  .pf-close:hover, .pf-back:hover {
     background:rgba(91,155,255,0.25);
     transform:scale(1.08);
   }
-  .pf-close svg {
+  /* Bouton retour : de la galerie vers la fiche du projet */
+  .pf-back {
+    position:fixed;
+    top:70px;
+    left:max(16px, calc(50% - 490px));
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:rgba(91,155,255,0.12);
+    border:1px solid rgba(91,155,255,0.25);
+    cursor:pointer;
+    z-index:1010;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    transition:all .2s;
+    color:#E8F0FF;
+  }
+  .pf-modal.can-back .pf-back { display:flex; }
+  .pf-close svg, .pf-back svg {
     width:18px;
     height:18px;
     stroke:currentColor;
@@ -2681,11 +2703,11 @@
             </div>
             <div class="float-card fc1">
               <div class="fc-label">Projets livrés</div>
-              <div class="fc-value" data-count="47">47+</div>
+              <div class="fc-value" data-count="10">10+</div>
             </div>
             <div class="float-card fc2">
               <div class="fc-label">Clients actifs</div>
-              <div class="fc-value" data-count="30">30</div>
+              <div class="fc-value" data-count="10">10</div>
               <div class="fc-sub">↑ en croissance</div>
             </div>
             <div class="float-card fc3">
@@ -2722,8 +2744,8 @@
 
     <!-- STATS -->
     <section style="padding:80px 5vw"><div class="container"><div class="stats-bar reveal">
-      <div class="stat-item"><div class="stat-number" data-count="47">0</div><div class="stat-label">Projets livrés</div></div>
-      <div class="stat-item"><div class="stat-number" data-count="30">0</div><div class="stat-label">Clients actifs</div></div>
+      <div class="stat-item"><div class="stat-number" data-count="10">0</div><div class="stat-label">Projets livrés</div></div>
+      <div class="stat-item"><div class="stat-number" data-count="10">0</div><div class="stat-label">Clients actifs</div></div>
       <div class="stat-item"><div class="stat-number" data-count="3">0</div><div class="stat-label">Années d'expérience</div></div>
       <div class="stat-item"><div class="stat-number">98%</div><div class="stat-label">Taux de satisfaction</div></div>
     </div></div></section>
@@ -2890,6 +2912,9 @@
 
       <!-- MODAL -->
       <div id="portfolioModal" class="pf-modal">
+        <button class="pf-back" id="pfBack" aria-label="Retour au projet" title="Retour au projet">
+          <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
         <button class="pf-close" id="pfClose" aria-label="Fermer">
           <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -3248,7 +3273,7 @@
       about: 'AyitiDataSpò est une plateforme numérique dédiée à la modernisation de la gestion des compétitions de football et à la valorisation des talents du football haïtien. Elle propose des outils pour les équipes, joueurs, matchs, calendriers, classements et statistiques, ainsi qu’un espace public de consultation.',
       role: 'SHIFT Agora a conçu et développé la plateforme de A à Z. L’agence prend en charge son architecture technique, son déploiement, sa maintenance, son évolution, ses réseaux sociaux et sa communication digitale.',
       services: ['Conception de plateforme', 'Développement web', 'Déploiement et maintenance', 'Évolution technique', 'Gestion des réseaux sociaux', 'Communication digitale'],
-      gallery: [['ayiti-home.webp', 'Page d’accueil'], ['ayiti-cup.webp', 'Exemple de compétition'], ['ayiti-admin.webp', 'Interface organisateur (capture de démonstration)'], ['ayiti-competitions.webp', 'Catalogue des compétitions'], ['ayiti-public.webp', 'Portail public']],
+      gallery: [['ayiti-home.webp', 'Page d’accueil'], ['ayiti-cup.webp', 'Ligue Haïtienne de Football'], ['ayiti-admin.webp', 'Interface organisateur (capture de démonstration)'], ['ayiti-competitions.webp', 'Portail public : derniers championnats'], ['ayiti-public.webp', 'Répertoire des joueurs']],
       links: [['Site web', 'https://ayitidataspo.com/'], ['Instagram', 'https://www.instagram.com/ayitidataspo/'], ['Facebook', 'https://www.facebook.com/profile.php?id=61591823374220']]
     },
     {
@@ -3322,7 +3347,7 @@
 
   function openModal()  { modal.classList.add('open'); document.body.classList.add('modal-open'); }
   function closeModal() {
-    modal.classList.remove('open');
+    modal.classList.remove('open', 'can-back');
     document.body.classList.remove('modal-open');
     setTimeout(() => {
       pfSingle.classList.remove('active');
@@ -3342,15 +3367,15 @@
     openModal();
   }
 
-  function openGallery(imgs, title, cat) {
+  function openGallery(imgs, title, cat, start = 0) {
     pfProject.classList.remove('active');
-    let current = 0;
-    pfMainImg.src = imgs[0]; pfMainImg.alt = title;
+    let current = start;
+    pfMainImg.src = imgs[start]; pfMainImg.alt = title;
     pfGalleryCap.textContent = cat + ' — ' + title;
     pfThumbs.innerHTML = '';
     imgs.forEach((src, i) => {
       const wrap = document.createElement('div');
-      wrap.className = 'pf-thumb' + (i===0 ? ' active' : '');
+      wrap.className = 'pf-thumb' + (i===start ? ' active' : '');
       const img = document.createElement('img');
       img.src = src; img.alt = title + ' ' + (i+1);
       wrap.appendChild(img);
@@ -3395,7 +3420,18 @@
     pfSingle.classList.remove('active');
     pfGallery.classList.remove('active');
     pfProject.classList.add('active');
+    modal.classList.remove('can-back');
     openModal();
+  }
+
+  // Retour de la galerie vers la fiche du projet (sans la reconstruire,
+  // pour garder la position de défilement)
+  function backToProject() {
+    if (!activePortfolioProject) return;
+    pfGallery.classList.remove('active');
+    pfSingle.classList.remove('active');
+    pfProject.classList.add('active');
+    modal.classList.remove('can-back');
   }
 
   portfolioGrid.addEventListener('click', event => {
@@ -3408,12 +3444,18 @@
     if (!shot || !activePortfolioProject) return;
     const project = activePortfolioProject;
     const index = Number(shot.dataset.shot);
-    openGallery(project.gallery.map(([file]) => portfolioAsset(file)), project.name, project.gallery[index][1]);
+    openGallery(project.gallery.map(([file]) => portfolioAsset(file)), project.name, project.gallery[index][1], index);
+    modal.classList.add('can-back');
   });
 
+  document.getElementById('pfBack').addEventListener('click', backToProject);
   pfClose.addEventListener('click', closeModal);
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    // Échap : retour à la fiche si on est dans la galerie d'un projet, sinon fermeture
+    if (modal.classList.contains('can-back')) backToProject(); else closeModal();
+  });
 
   // ========== FORM + EMAILJS ==========
   document.getElementById('contactForm').addEventListener('submit', e => {
